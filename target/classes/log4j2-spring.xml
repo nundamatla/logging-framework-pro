@@ -6,7 +6,7 @@
         <Console name="Console">
             <PatternLayout>
                 <Pattern><![CDATA[
-{"timestamp":"%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}","level":"%p","traceId":"%X{traceId}","thread":"%t","logger":"%c","message":"%enc{%m}{JSON}"}
+{"timestamp":"%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX}{UTC}","level":"%p","traceId":"%X{traceId}","thread":"%t","logger":"%c","message":"%enc{%m}{JSON}"}
 %n
                 ]]></Pattern>
             </PatternLayout>
@@ -18,7 +18,7 @@
 
             <PatternLayout>
                 <Pattern><![CDATA[
-{"timestamp":"%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}","level":"%p","traceId":"%X{traceId}","thread":"%t","logger":"%c","message":"%enc{%m}{JSON}"}
+{"timestamp":"%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX}{UTC}","level":"%p","traceId":"%X{traceId}","thread":"%t","logger":"%c","message":"%enc{%m}{JSON}"}
 %n
                 ]]></Pattern>
             </PatternLayout>
@@ -45,6 +45,14 @@
         <!-- PROD -->
         <SpringProfile name="prod">
             <Root level="info">
+                <AppenderRef ref="Console"/>
+                <AppenderRef ref="File"/>
+            </Root>
+        </SpringProfile>
+
+        <!-- PROD -->
+        <SpringProfile name="qa,uat,stage">
+            <Root level="trace">
                 <AppenderRef ref="Console"/>
                 <AppenderRef ref="File"/>
             </Root>
