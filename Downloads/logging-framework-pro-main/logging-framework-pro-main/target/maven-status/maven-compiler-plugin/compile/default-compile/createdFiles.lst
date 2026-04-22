@@ -1,0 +1,5 @@
+com\fis\logging\config\LoggingAutoConfiguration.class
+com\fis\logging\core\LogMasker.class
+com\fis\logging\filter\TraceIdFilter.class
+com\fis\logging\core\LoggingServiceImpl.class
+com\fis\logging\core\LoggingService.class
